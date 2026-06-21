@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>VeritasAI - Login</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "inverse-surface": "#2e303a",
+                      "tertiary-fixed-dim": "#ffb59d",
+                      "on-secondary-fixed": "#00201b",
+                      "on-primary-container": "#f5f4ff",
+                      "error-container": "#ffdad6",
+                      "outline-variant": "#c2c6d8",
+                      "tertiary-container": "#ca4000",
+                      "error": "#ba1a1a",
+                      "surface-tint": "#0053db",
+                      "inverse-on-surface": "#eff0fd",
+                      "on-secondary-fixed-variant": "#005045",
+                      "primary-fixed-dim": "#b4c5ff",
+                      "on-background": "#191b24",
+                      "on-tertiary-fixed": "#390c00",
+                      "on-primary-fixed": "#00174b",
+                      "surface-container-lowest": "#ffffff",
+                      "outline": "#737687",
+                      "primary": "#004dcd",
+                      "background": "#faf8ff",
+                      "secondary-fixed-dim": "#41ddc2",
+                      "on-tertiary-container": "#fff3ef",
+                      "on-surface-variant": "#424656",
+                      "surface-container-high": "#e7e7f4",
+                      "surface-container-highest": "#e1e1ee",
+                      "on-secondary-container": "#007262",
+                      "surface-container-low": "#f2f3ff",
+                      "surface-bright": "#faf8ff",
+                      "on-error": "#ffffff",
+                      "on-primary-fixed-variant": "#003ea8",
+                      "surface-variant": "#e1e1ee",
+                      "tertiary-fixed": "#ffdbd0",
+                      "secondary-container": "#65fade",
+                      "on-secondary": "#ffffff",
+                      "surface": "#faf8ff",
+                      "secondary": "#006b5c",
+                      "on-tertiary-fixed-variant": "#832600",
+                      "on-surface": "#191b24",
+                      "on-tertiary": "#ffffff",
+                      "on-error-container": "#93000a",
+                      "tertiary": "#a03100",
+                      "on-primary": "#ffffff",
+                      "surface-container": "#ecedfa",
+                      "secondary-fixed": "#65fade",
+                      "inverse-primary": "#b4c5ff",
+                      "primary-fixed": "#dbe1ff",
+                      "primary-container": "#0b63ff",
+                      "surface-dim": "#d8d9e6"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "xxl": "48px",
+                      "margin": "24px",
+                      "xl": "32px",
+                      "md": "16px",
+                      "xs": "4px",
+                      "gutter": "24px",
+                      "lg": "24px",
+                      "sm": "8px"
+              },
+              "fontFamily": {
+                      "body-md": [
+                              "Inter"
+                      ],
+                      "display-lg-mobile": [
+                              "Inter"
+                      ],
+                      "display-lg": [
+                              "Inter"
+                      ],
+                      "headline-md": [
+                              "Inter"
+                      ],
+                      "body-lg": [
+                              "Inter"
+                      ],
+                      "headline-lg": [
+                              "Inter"
+                      ],
+                      "caption": [
+                              "Inter"
+                      ],
+                      "display-md": [
+                              "Inter"
+                      ]
+              },
+              "fontSize": {
+                      "body-md": [
+                              "14px",
+                              {
+                                      "lineHeight": "20px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "display-lg-mobile": [
+                              "28px",
+                              {
+                                      "lineHeight": "36px",
+                                      "fontWeight": "800"
+                              }
+                      ],
+                      "display-lg": [
+                              "36px",
+                              {
+                                      "lineHeight": "44px",
+                                      "letterSpacing": "-0.02em",
+                                      "fontWeight": "800"
+                              }
+                      ],
+                      "headline-md": [
+                              "18px",
+                              {
+                                      "lineHeight": "24px",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "body-lg": [
+                              "16px",
+                              {
+                                      "lineHeight": "24px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "headline-lg": [
+                              "24px",
+                              {
+                                      "lineHeight": "32px",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "caption": [
+                              "12px",
+                              {
+                                      "lineHeight": "16px",
+                                      "letterSpacing": "0.01em",
+                                      "fontWeight": "500"
+                              }
+                      ],
+                      "display-md": [
+                              "28px",
+                              {
+                                      "lineHeight": "36px",
+                                      "letterSpacing": "-0.01em",
+                                      "fontWeight": "800"
+                              }
+                      ]
+              }
+      },
+          },
+        }
+      </script>
+<style>
+        .glass-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+        .ambient-shadow {
+            box-shadow: 0 12px 32px rgba(2, 17, 36, 0.12);
+        }
+        
+        /* Interactive Input Styles */
+        .veritas-input {
+            border: 1px solid #CBD5E0;
+            border-radius: 10px;
+            transition: all 150ms ease-in-out;
+        }
+        .veritas-input:focus {
+            border-color: #0b63ff;
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(11, 99, 255, 0.1);
+        }
+        
+        /* Interactive Button Styles */
+        .btn-primary {
+            background-color: #0b63ff;
+            color: #ffffff;
+            transition: all 150ms ease-in-out;
+        }
+        .btn-primary:hover {
+            background-color: #004dcd;
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(11, 99, 255, 0.2);
+        }
+        .btn-primary:active {
+            transform: scale(0.98);
+        }
+        
+        /* Geometric Background Pattern */
+        .bg-pattern {
+            background-image: 
+                linear-gradient(to right, #e7e7f4 1px, transparent 1px),
+                linear-gradient(to bottom, #e7e7f4 1px, transparent 1px);
+            background-size: 40px 40px;
+            background-color: #faf8ff;
+        }
+      </style>
+</head>
+<body class="bg-pattern min-h-screen flex items-center justify-center font-body-md text-on-surface antialiased overflow-hidden">
+<!-- Main Container -->
+<main class="w-full max-w-[1200px] px-margin md:px-gutter mx-auto flex items-center justify-center relative z-10">
+<!-- Login Card (Glassmorphism & Ambient Shadow) -->
+<div class="glass-card ambient-shadow rounded-xl w-full max-w-5xl flex flex-col md:flex-row overflow-hidden border border-surface-container-high transition-transform duration-300 hover:-translate-y-1">
+<!-- Left Side: Illustration / Brand -->
+<div class="w-full md:w-1/2 bg-surface-container-low relative hidden md:flex flex-col justify-between p-xl overflow-hidden border-r border-surface-container-highest">
+<!-- Background Image Layer -->
+<div class="absolute inset-0 z-0">
+<img alt="Security Verification Concept" class="w-full h-full object-cover opacity-80 mix-blend-multiply filter contrast-125" src="https://www.gstatic.com/labs-code/stitch/stitch-placeholder-300x300.svg"/>
+<!-- Gradient Overlay to ensure text readability -->
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container-low via-surface-container-low/80 to-transparent"></div>
+</div>
+<!-- Brand Header -->
+<div class="relative z-10 flex items-center gap-md">
+<div class="w-12 h-12 rounded-lg bg-surface flex items-center justify-center shadow-sm">
+<img alt="VeritasAI Logo" class="w-8 h-8 object-contain" src="https://www.gstatic.com/labs-code/stitch/stitch-placeholder-300x300.svg"/>
+</div>
+<h1 class="font-headline-lg text-headline-lg text-on-surface">VeritasAI</h1>
+</div>
+<!-- Value Proposition -->
+<div class="relative z-10 mt-xxl max-w-md">
+<div class="inline-flex items-center gap-xs px-sm py-xs rounded bg-primary-container/10 text-primary-container font-caption text-caption mb-md border border-primary-container/20">
+<span class="material-symbols-outlined text-[16px]">verified</span>
+<span>Systematic Integrity</span>
+</div>
+<h2 class="font-display-md text-display-md text-on-surface mb-md">Definitive truth in a chaotic landscape.</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant">Secure access to the analysis engine. Authenticate to manage verifications, analyze text, and review reports.</p>
+</div>
+</div>
+<!-- Right Side: Form -->
+<div class="w-full md:w-1/2 bg-surface-container-lowest p-xl md:p-xxl flex flex-col justify-center relative z-10">
+<!-- Mobile Logo Header (Hidden on Desktop) -->
+<div class="md:hidden flex items-center gap-md mb-xl">
+<img alt="VeritasAI Logo" class="w-10 h-10 object-contain rounded-lg shadow-sm" src="https://www.gstatic.com/labs-code/stitch/stitch-placeholder-300x300.svg"/>
+<h1 class="font-headline-md text-headline-md text-on-surface">VeritasAI</h1>
+</div>
+<div class="mb-xl">
+<h3 class="font-headline-lg text-headline-lg text-on-surface mb-xs">Sign In</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Access your verification dashboard.</p>
+</div>
+<form class="flex flex-col gap-lg w-full" id="loginForm">
+<!-- Email Input -->
+<div class="flex flex-col gap-xs relative">
+<label class="font-caption text-caption text-on-surface font-semibold" for="email">Work Email</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-sm top-1/2 -translate-y-1/2 text-outline w-5 h-5 flex items-center justify-center">mail</span>
+<input class="veritas-input w-full pl-[40px] pr-sm py-sm bg-surface-container font-body-md text-body-md text-on-surface placeholder:text-outline-variant" id="email" name="email" placeholder="analyst@organization.com" required="" type="email"/>
+</div>
+<!-- Validation Message Placeholder -->
+<span class="hidden font-caption text-caption text-error absolute -bottom-[20px] left-0" id="email-error">Please enter a valid work email.</span>
+</div>
+<!-- Password Input -->
+<div class="flex flex-col gap-xs relative">
+<label class="font-caption text-caption text-on-surface font-semibold flex justify-between items-center" for="password">
+<span>Password</span>
+<a class="font-caption text-caption text-primary hover:text-primary-container transition-colors" href="#">Forgot password?</a>
+</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-sm top-1/2 -translate-y-1/2 text-outline w-5 h-5 flex items-center justify-center">lock</span>
+<input class="veritas-input w-full pl-[40px] pr-[40px] py-sm bg-surface-container font-body-md text-body-md text-on-surface placeholder:text-outline-variant" id="password" name="password" placeholder="••••••••" required="" type="password"/>
+<!-- Toggle Password Visibility -->
+<button aria-label="Toggle password visibility" class="absolute right-sm top-1/2 -translate-y-1/2 text-outline hover:text-on-surface transition-colors focus:outline-none p-1 rounded-full flex items-center justify-center" id="togglePassword" type="button">
+<span class="material-symbols-outlined text-[20px]" id="visibilityIcon">visibility_off</span>
+</button>
+</div>
+<!-- Validation Message Placeholder -->
+<span class="hidden font-caption text-caption text-error absolute -bottom-[20px] left-0" id="password-error">Password is required.</span>
+</div>
+<!-- Options Row -->
+<div class="flex items-center justify-between mt-sm">
+<label class="flex items-center gap-xs cursor-pointer group">
+<div class="relative flex items-center">
+<input class="peer sr-only" id="rememberMe" type="checkbox"/>
+<div class="w-4 h-4 border border-outline rounded bg-surface-container peer-checked:bg-primary peer-checked:border-primary transition-all flex items-center justify-center group-hover:border-primary">
+<span class="material-symbols-outlined text-[12px] text-on-primary opacity-0 peer-checked:opacity-100 transition-opacity" style="font-variation-settings: 'FILL' 1;">check</span>
+</div>
+</div>
+<span class="font-body-md text-body-md text-on-surface-variant group-hover:text-on-surface transition-colors">Remember me</span>
+</label>
+</div>
+<!-- Submit Action -->
+<button class="btn-primary w-full py-sm px-md rounded-lg font-headline-md text-headline-md flex items-center justify-center gap-sm mt-md" type="submit">
+<span>Authenticate</span>
+<span class="material-symbols-outlined text-[20px]">arrow_forward</span>
+</button>
+</form>
+<!-- Footer Sign Up -->
+<div class="mt-xl text-center">
+<p class="font-body-md text-body-md text-on-surface-variant">
+                        Don't have access? <a class="text-primary font-semibold hover:text-primary-container transition-colors" href="#">Request Account</a>
+</p>
+</div>
+<!-- Status indicator (design detail) -->
+<div class="absolute top-xl right-xl flex items-center gap-xs">
+<div class="w-2 h-2 rounded-full bg-secondary-container"></div>
+<span class="font-caption text-caption text-on-surface-variant">System Online</span>
+</div>
+</div>
+</div>
+</main>
+<!-- Decorative Elements -->
+<div class="absolute top-[-20%] left-[-10%] w-[50%] h-[50%] rounded-full bg-primary-fixed-dim/20 blur-[120px] pointer-events-none -z-10"></div>
+<div class="absolute bottom-[-20%] right-[-10%] w-[40%] h-[40%] rounded-full bg-secondary-fixed-dim/10 blur-[100px] pointer-events-none -z-10"></div>
+<script>
+        // Micro-interactions & Validation
+        document.addEventListener('DOMContentLoaded', () => {
+            const toggleBtn = document.getElementById('togglePassword');
+            const passwordInput = document.getElementById('password');
+            const visibilityIcon = document.getElementById('visibilityIcon');
+            const loginForm = document.getElementById('loginForm');
+            const emailInput = document.getElementById('email');
+            
+            // Password Toggle
+            toggleBtn.addEventListener('click', () => {
+                const type = passwordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+                passwordInput.setAttribute('type', type);
+                visibilityIcon.textContent = type === 'password' ? 'visibility_off' : 'visibility';
+                
+                // Add tiny bounce effect on click
+                visibilityIcon.style.transform = 'scale(0.8)';
+                setTimeout(() => { visibilityIcon.style.transform = 'scale(1)'; }, 100);
+            });
+
+            // Basic Form Validation Styling
+            loginForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                let isValid = true;
+                
+                // Email Check
+                if(!emailInput.value || !emailInput.value.includes('@')) {
+                    emailInput.classList.add('border-error');
+                    emailInput.classList.remove('border-[#CBD5E0]');
+                    document.getElementById('email-error').classList.remove('hidden');
+                    isValid = false;
+                } else {
+                    emailInput.classList.remove('border-error');
+                    document.getElementById('email-error').classList.add('hidden');
+                }
+
+                // Password Check
+                if(!passwordInput.value) {
+                    passwordInput.classList.add('border-error');
+                    passwordInput.classList.remove('border-[#CBD5E0]');
+                    document.getElementById('password-error').classList.remove('hidden');
+                    isValid = false;
+                } else {
+                    passwordInput.classList.remove('border-error');
+                    document.getElementById('password-error').classList.add('hidden');
+                }
+
+                if(isValid) {
+                    // Simulate Loading State on Button
+                    const submitBtn = loginForm.querySelector('button[type="submit"]');
+                    const originalText = submitBtn.innerHTML;
+                    submitBtn.innerHTML = '<span class="material-symbols-outlined animate-spin text-[20px]">progress_activity</span><span>Authenticating...</span>';
+                    submitBtn.classList.add('opacity-80', 'cursor-not-allowed');
+                    
+                    // Reset after 1.5s (simulated action)
+                    setTimeout(() => {
+                        submitBtn.innerHTML = originalText;
+                        submitBtn.classList.remove('opacity-80', 'cursor-not-allowed');
+                        // Optional: trigger success modal or redirect
+                    }, 1500);
+                }
+            });
+
+            // Clear errors on input
+            [emailInput, passwordInput].forEach(input => {
+                input.addEventListener('input', (e) => {
+                    e.target.classList.remove('border-error');
+                    const errorSpan = document.getElementById(`${e.target.id}-error`);
+                    if(errorSpan) errorSpan.classList.add('hidden');
+                });
+            });
+        });
+    </script>
+</body></html>

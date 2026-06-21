@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Image Verification - VeritasAI</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "inverse-surface": "#2e303a",
+                        "tertiary-fixed-dim": "#ffb59d",
+                        "on-secondary-fixed": "#00201b",
+                        "on-primary-container": "#f5f4ff",
+                        "error-container": "#ffdad6",
+                        "outline-variant": "#c2c6d8",
+                        "tertiary-container": "#ca4000",
+                        "error": "#ba1a1a",
+                        "surface-tint": "#0053db",
+                        "inverse-on-surface": "#eff0fd",
+                        "on-secondary-fixed-variant": "#005045",
+                        "primary-fixed-dim": "#b4c5ff",
+                        "on-background": "#191b24",
+                        "on-tertiary-fixed": "#390c00",
+                        "on-primary-fixed": "#00174b",
+                        "surface-container-lowest": "#ffffff",
+                        "outline": "#737687",
+                        "primary": "#004dcd",
+                        "background": "#faf8ff",
+                        "secondary-fixed-dim": "#41ddc2",
+                        "on-tertiary-container": "#fff3ef",
+                        "on-surface-variant": "#424656",
+                        "surface-container-high": "#e7e7f4",
+                        "surface-container-highest": "#e1e1ee",
+                        "on-secondary-container": "#007262",
+                        "surface-container-low": "#f2f3ff",
+                        "surface-bright": "#faf8ff",
+                        "on-error": "#ffffff",
+                        "on-primary-fixed-variant": "#003ea8",
+                        "surface-variant": "#e1e1ee",
+                        "tertiary-fixed": "#ffdbd0",
+                        "secondary-container": "#65fade",
+                        "on-secondary": "#ffffff",
+                        "surface": "#faf8ff",
+                        "secondary": "#006b5c",
+                        "on-tertiary-fixed-variant": "#832600",
+                        "on-surface": "#191b24",
+                        "on-tertiary": "#ffffff",
+                        "on-error-container": "#93000a",
+                        "tertiary": "#a03100",
+                        "on-primary": "#ffffff",
+                        "surface-container": "#ecedfa",
+                        "secondary-fixed": "#65fade",
+                        "inverse-primary": "#b4c5ff",
+                        "primary-fixed": "#dbe1ff",
+                        "primary-container": "#0b63ff",
+                        "surface-dim": "#d8d9e6"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "xxl": "48px",
+                        "margin": "24px",
+                        "xl": "32px",
+                        "md": "16px",
+                        "xs": "4px",
+                        "gutter": "24px",
+                        "lg": "24px",
+                        "sm": "8px"
+                    },
+                    "fontFamily": {
+                        "body-md": ["Inter"],
+                        "display-lg-mobile": ["Inter"],
+                        "display-lg": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "caption": ["Inter"],
+                        "display-md": ["Inter"]
+                    },
+                    "fontSize": {
+                        "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "display-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "800"}],
+                        "display-lg": ["36px", {"lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "800"}],
+                        "headline-md": ["18px", {"lineHeight": "24px", "fontWeight": "600"}],
+                        "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "headline-lg": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                        "caption": ["12px", {"lineHeight": "16px", "letterSpacing": "0.01em", "fontWeight": "500"}],
+                        "display-md": ["28px", {"lineHeight": "36px", "letterSpacing": "-0.01em", "fontWeight": "800"}]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .technical-grid {
+            background-image: 
+                linear-gradient(to right, var(--tw-colors-outline-variant) 1px, transparent 1px),
+                linear-gradient(to bottom, var(--tw-colors-outline-variant) 1px, transparent 1px);
+            background-size: 24px 24px;
+            opacity: 0.15;
+        }
+        
+        .scan-line {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(to bottom, transparent, var(--tw-colors-primary), transparent);
+            box-shadow: 0 0 10px var(--tw-colors-primary);
+            animation: scan 3s linear infinite;
+        }
+
+        @keyframes scan {
+            0% { top: 0; opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { top: 100%; opacity: 0; }
+        }
+
+        .ambient-shadow-lvl1 {
+            box-shadow: 0 6px 20px rgba(2, 17, 36, 0.08);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md text-body-md flex h-screen overflow-hidden antialiased">
+<!-- SideNavBar (Shared Component JSON) -->
+<aside class="flex flex-col h-screen fixed left-0 top-0 pt-20 pb-6 z-40 bg-surface-container-low dark:bg-inverse-surface border-r border-outline-variant dark:border-outline docked left-0 h-full w-64">
+<!-- Header / Identity -->
+<div class="px-6 mb-8 flex flex-col items-center">
+<div class="w-16 h-16 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center mb-4">
+<span class="material-symbols-outlined" style="font-size: 32px;">verified</span>
+</div>
+<h1 class="font-headline-sm text-headline-sm font-bold text-primary dark:text-primary-fixed">Analysis Engine</h1>
+<p class="font-caption text-caption text-on-surface-variant mt-1">v2.4.0 Active</p>
+</div>
+<!-- CTA -->
+<div class="px-6 mb-6">
+<button class="w-full bg-primary text-on-primary rounded-lg py-2 flex items-center justify-center gap-2 hover:bg-on-primary-fixed-variant transition-colors duration-150 active:scale-95 shadow-sm">
+<span class="material-symbols-outlined" style="font-size: 18px;">add</span>
+<span class="font-body-md text-body-md font-medium">New Analysis</span>
+</button>
+</div>
+<!-- Navigation Links -->
+<nav class="flex-1 overflow-y-auto px-2 space-y-1">
+<!-- Home -->
+<a class="flex items-center gap-3 text-on-surface-variant dark:text-outline-variant px-4 py-3 mx-2 hover:bg-surface-container-high dark:hover:bg-surface-variant transition-all duration-150 hover:translate-x-1 active:scale-98 rounded-lg" href="#">
+<span class="material-symbols-outlined">home</span>
+<span>Home</span>
+</a>
+<!-- Dashboard -->
+<a class="flex items-center gap-3 text-on-surface-variant dark:text-outline-variant px-4 py-3 mx-2 hover:bg-surface-container-high dark:hover:bg-surface-variant transition-all duration-150 hover:translate-x-1 active:scale-98 rounded-lg" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span>Dashboard</span>
+</a>
+<!-- Analyze Text -->
+<a class="flex items-center gap-3 text-on-surface-variant dark:text-outline-variant px-4 py-3 mx-2 hover:bg-surface-container-high dark:hover:bg-surface-variant transition-all duration-150 hover:translate-x-1 active:scale-98 rounded-lg" href="#">
+<span class="material-symbols-outlined">description</span>
+<span>Analyze Text</span>
+</a>
+<!-- Image Verification (ACTIVE) -->
+<a class="flex items-center gap-3 bg-secondary-container text-on-secondary-container dark:bg-secondary dark:text-on-secondary rounded-lg px-4 py-3 mx-2 hover:translate-x-1 active:scale-98 transition-all duration-150" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">image_search</span>
+<span class="font-medium">Image Verification</span>
+</a>
+<!-- Video Analysis -->
+<a class="flex items-center gap-3 text-on-surface-variant dark:text-outline-variant px-4 py-3 mx-2 hover:bg-surface-container-high dark:hover:bg-surface-variant transition-all duration-150 hover:translate-x-1 active:scale-98 rounded-lg" href="#">
+<span class="material-symbols-outlined">video_library</span>
+<span>Video Analysis</span>
+</a>
+<!-- Social Analysis -->
+<a class="flex items-center gap-3 text-on-surface-variant dark:text-outline-variant px-4 py-3 mx-2 hover:bg-surface-container-high dark:hover:bg-surface-variant transition-all duration-150 hover:translate-x-1 active:scale-98 rounded-lg" href="#">
+<span class="material-symbols-outlined">share_reviews</span>
+<span>Social Analysis</span>
+</a>
+<!-- AI Assistant -->
+<a class="flex items-center gap-3 text-on-surface-variant dark:text-outline-variant px-4 py-3 mx-2 hover:bg-surface-container-high dark:hover:bg-surface-variant transition-all duration-150 hover:translate-x-1 active:scale-98 rounded-lg" href="#">
+<span class="material-symbols-outlined">smart_toy</span>
+<span>AI Assistant</span>
+</a>
+<!-- About -->
+<a class="flex items-center gap-3 text-on-surface-variant dark:text-outline-variant px-4 py-3 mx-2 hover:bg-surface-container-high dark:hover:bg-surface-variant transition-all duration-150 hover:translate-x-1 active:scale-98 rounded-lg mt-auto" href="#">
+<span class="material-symbols-outlined">info</span>
+<span>About</span>
+</a>
+</nav>
+</aside>
+<!-- Main Content Canvas -->
+<main class="ml-64 flex-1 h-full overflow-y-auto relative bg-background">
+<!-- Technical Grid Background -->
+<div class="absolute inset-0 pointer-events-none technical-grid z-0"></div>
+<div class="relative z-10 max-w-[1200px] mx-auto p-margin lg:p-xl flex flex-col gap-gutter">
+<!-- Page Header -->
+<header class="mb-4">
+<h2 class="font-display-lg text-display-lg text-on-surface">Image Verification</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant mt-2">Upload visual media to analyze for manipulation, AI generation, and metadata integrity.</p>
+</header>
+<!-- Bento Grid Layout for Analysis -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter items-start">
+<!-- LEFT COLUMN: Upload & Preview (Takes 7 columns on large) -->
+<div class="lg:col-span-7 flex flex-col gap-6">
+<!-- Upload Zone -->
+<div class="bg-surface-container-lowest rounded-xl ambient-shadow-lvl1 border border-outline-variant p-6 hover:-translate-y-1 transition-transform duration-150">
+<div class="border-2 border-dashed border-outline-variant rounded-lg bg-surface-container-low p-12 flex flex-col items-center justify-center text-center cursor-pointer hover:border-primary hover:bg-surface-container transition-colors duration-150 group">
+<div class="w-16 h-16 rounded-full bg-surface-container-highest flex items-center justify-center mb-4 group-hover:bg-primary-container group-hover:text-on-primary-container transition-colors">
+<span class="material-symbols-outlined text-3xl text-on-surface-variant group-hover:text-on-primary-container">upload_file</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-on-surface mb-2">Drag &amp; drop image here</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-6">or click to browse from your device</p>
+<div class="flex gap-4">
+<span class="px-3 py-1 rounded-full bg-surface-variant text-on-surface-variant font-caption text-caption">JPEG</span>
+<span class="px-3 py-1 rounded-full bg-surface-variant text-on-surface-variant font-caption text-caption">PNG</span>
+<span class="px-3 py-1 rounded-full bg-surface-variant text-on-surface-variant font-caption text-caption">WEBP</span>
+</div>
+</div>
+</div>
+<!-- Active Preview (Simulating an uploaded image undergoing analysis) -->
+<div class="bg-surface-container-lowest rounded-xl ambient-shadow-lvl1 border border-outline-variant overflow-hidden flex flex-col">
+<div class="px-6 py-4 border-b border-outline-variant flex justify-between items-center bg-surface">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">image</span>
+<span class="font-headline-md text-headline-md text-on-surface">subject_photo_042.jpg</span>
+</div>
+<span class="px-3 py-1 rounded-full bg-secondary-container text-on-secondary-container font-caption text-caption flex items-center gap-1">
+<span class="material-symbols-outlined" style="font-size: 14px;">sync</span>
+                                Analyzing
+                            </span>
+</div>
+<div class="relative w-full h-[400px] bg-surface-container-highest">
+<!-- Image Placeholder -->
+<img class="w-full h-full object-cover" data-alt="A high-resolution photograph of a political rally in a city square, appearing slightly unnatural. The lighting is harsh midday sun. There are subtle inconsistencies in the shadows of the crowd in the background, suggesting potential digital manipulation. The overall aesthetic is photojournalistic but with a clinical, analytical overlay characteristic of an investigation platform." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB1xuwII89nnipYilgncduIbuI1rUbWV1VJglIzU_nszFYIXzluoZt5kRNKO5i2-oeDBhx50ojt2IIQ7dCHBjF6XRzShKTMecqmNfrjO1C96RCdz1KU5tdx7-tHAjdohfmNhaw3-3rLGzuABQhETQQsKRH0yNLRcKITLUQamC9fWUpRwybSOCtckmGpYzMtNLAa85iSjPx4cxaceM6eZVwWoOzpzlAe9RuWtwa_9oCrPB-dUjlYe90_mlb6X4ocX2EHvPH5hhWm_vuJ"/>
+<!-- Analysis Overlays -->
+<div class="absolute inset-0 bg-primary/10 mix-blend-color-burn pointer-events-none"></div>
+<!-- Bounding box highlight for manipulation -->
+<div class="absolute top-1/4 left-1/3 w-32 h-40 border-2 border-error bg-error/10 pointer-events-none rounded flex items-start justify-end p-1">
+<span class="bg-error text-on-error font-caption text-caption px-1 rounded-sm shadow-sm">Anomaly</span>
+</div>
+<!-- Scanning Animation -->
+<div class="scan-line"></div>
+</div>
+</div>
+</div>
+<!-- RIGHT COLUMN: Analysis Panel (Takes 5 columns on large) -->
+<div class="lg:col-span-5 flex flex-col gap-6">
+<!-- Verdict Card (Crucial Verification UI) -->
+<div class="bg-surface-container-lowest rounded-xl ambient-shadow-lvl1 border border-outline-variant border-l-4 border-l-error p-6 flex flex-col gap-4 relative overflow-hidden">
+<!-- Background subtle pattern -->
+<div class="absolute -right-10 -top-10 opacity-5">
+<span class="material-symbols-outlined" style="font-size: 150px; font-variation-settings: 'FILL' 1;">warning</span>
+</div>
+<div class="flex justify-between items-start z-10">
+<div>
+<h3 class="font-headline-lg text-headline-lg text-on-surface">High Probability of Manipulation</h3>
+<p class="font-body-md text-body-md text-error mt-1 flex items-center gap-1">
+<span class="material-symbols-outlined" style="font-size: 16px;">gpp_bad</span>
+                                    Trust Score: Critical
+                                </p>
+</div>
+</div>
+<!-- Gauge/Score Bar -->
+<div class="mt-4 z-10">
+<div class="flex justify-between font-caption text-caption mb-2">
+<span class="text-on-surface-variant">Authentic</span>
+<span class="text-error font-bold">Manipulated (87%)</span>
+</div>
+<div class="h-3 w-full bg-surface-variant rounded-full overflow-hidden flex">
+<div class="h-full bg-primary" style="width: 13%;"></div>
+<div class="h-full bg-error" style="width: 87%;"></div>
+</div>
+</div>
+</div>
+<!-- EXIF Metadata -->
+<div class="bg-surface-container-lowest rounded-xl ambient-shadow-lvl1 border border-outline-variant flex flex-col">
+<div class="px-6 py-4 border-b border-outline-variant bg-surface flex items-center gap-2">
+<span class="material-symbols-outlined text-outline">data_object</span>
+<h3 class="font-headline-md text-headline-md text-on-surface">EXIF Metadata</h3>
+</div>
+<div class="p-6">
+<div class="grid grid-cols-3 gap-y-4 gap-x-2 font-body-md text-body-md">
+<div class="col-span-1 text-on-surface-variant font-medium">Date Created</div>
+<div class="col-span-2 text-on-surface font-mono text-sm">2023-10-27 14:32:11</div>
+<div class="col-span-1 text-on-surface-variant font-medium">Camera</div>
+<div class="col-span-2 text-on-surface">Unknown / Striped</div>
+<div class="col-span-1 text-on-surface-variant font-medium">Software</div>
+<div class="col-span-2 text-error font-medium flex items-center gap-1">
+                                    Adobe Photoshop 24.0 <span class="material-symbols-outlined text-error" style="font-size: 14px;">flag</span>
+</div>
+<div class="col-span-1 text-on-surface-variant font-medium">Color Space</div>
+<div class="col-span-2 text-on-surface">sRGB</div>
+<div class="col-span-1 text-on-surface-variant font-medium">GPS Data</div>
+<div class="col-span-2 text-outline italic">Purged / Missing</div>
+</div>
+</div>
+</div>
+<!-- Visual Heuristics -->
+<div class="bg-surface-container-lowest rounded-xl ambient-shadow-lvl1 border border-outline-variant flex flex-col flex-1">
+<div class="px-6 py-4 border-b border-outline-variant bg-surface flex items-center gap-2">
+<span class="material-symbols-outlined text-outline">troubleshoot</span>
+<h3 class="font-headline-md text-headline-md text-on-surface">Visual Heuristics</h3>
+</div>
+<div class="flex flex-col p-4 gap-2">
+<!-- Item 1: Danger -->
+<div class="flex items-start gap-4 p-3 rounded-lg bg-error-container/30 border border-error-container">
+<div class="mt-1">
+<span class="material-symbols-outlined text-error" style="font-variation-settings: 'FILL' 1;">error</span>
+</div>
+<div>
+<h4 class="font-headline-md text-headline-md text-on-surface text-[15px]">Error Level Analysis (ELA)</h4>
+<p class="font-caption text-caption text-on-surface-variant mt-1">High variance detected in background crowd shadows, inconsistent with primary light source.</p>
+</div>
+</div>
+<!-- Item 2: Warning -->
+<div class="flex items-start gap-4 p-3 rounded-lg bg-surface-container">
+<div class="mt-1">
+<span class="material-symbols-outlined text-tertiary-container">warning</span>
+</div>
+<div>
+<h4 class="font-headline-md text-headline-md text-on-surface text-[15px]">JPEG Compression Anomalies</h4>
+<p class="font-caption text-caption text-on-surface-variant mt-1">Multiple compression signatures found, suggesting image splicing or re-saving.</p>
+</div>
+</div>
+<!-- Item 3: Success/Pass -->
+<div class="flex items-start gap-4 p-3 rounded-lg bg-surface-container">
+<div class="mt-1">
+<span class="material-symbols-outlined text-secondary">check_circle</span>
+</div>
+<div>
+<h4 class="font-headline-md text-headline-md text-on-surface text-[15px]">Deepfake Artifacts</h4>
+<p class="font-caption text-caption text-on-surface-variant mt-1">No structural facial distortions or AI generation artifacts detected in main subjects.</p>
+</div>
+</div>
+<!-- Action Button -->
+<button class="mt-4 w-full py-2 border border-primary text-primary font-body-md text-body-md font-medium rounded-lg hover:bg-primary/5 transition-colors">
+                                Generate Full PDF Report
+                            </button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+</body></html>

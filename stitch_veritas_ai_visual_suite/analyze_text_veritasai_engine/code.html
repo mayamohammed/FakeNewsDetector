@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>VeritasAI - Analyze Text</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "inverse-surface": "#2e303a",
+                    "tertiary-fixed-dim": "#ffb59d",
+                    "on-secondary-fixed": "#00201b",
+                    "on-primary-container": "#f5f4ff",
+                    "error-container": "#ffdad6",
+                    "outline-variant": "#c2c6d8",
+                    "tertiary-container": "#ca4000",
+                    "error": "#ba1a1a",
+                    "surface-tint": "#0053db",
+                    "inverse-on-surface": "#eff0fd",
+                    "on-secondary-fixed-variant": "#005045",
+                    "primary-fixed-dim": "#b4c5ff",
+                    "on-background": "#191b24",
+                    "on-tertiary-fixed": "#390c00",
+                    "on-primary-fixed": "#00174b",
+                    "surface-container-lowest": "#ffffff",
+                    "outline": "#737687",
+                    "primary": "#004dcd",
+                    "background": "#faf8ff",
+                    "secondary-fixed-dim": "#41ddc2",
+                    "on-tertiary-container": "#fff3ef",
+                    "on-surface-variant": "#424656",
+                    "surface-container-high": "#e7e7f4",
+                    "surface-container-highest": "#e1e1ee",
+                    "on-secondary-container": "#007262",
+                    "surface-container-low": "#f2f3ff",
+                    "surface-bright": "#faf8ff",
+                    "on-error": "#ffffff",
+                    "on-primary-fixed-variant": "#003ea8",
+                    "surface-variant": "#e1e1ee",
+                    "tertiary-fixed": "#ffdbd0",
+                    "secondary-container": "#65fade",
+                    "on-secondary": "#ffffff",
+                    "surface": "#faf8ff",
+                    "secondary": "#006b5c",
+                    "on-tertiary-fixed-variant": "#832600",
+                    "on-surface": "#191b24",
+                    "on-tertiary": "#ffffff",
+                    "on-error-container": "#93000a",
+                    "tertiary": "#a03100",
+                    "on-primary": "#ffffff",
+                    "surface-container": "#ecedfa",
+                    "secondary-fixed": "#65fade",
+                    "inverse-primary": "#b4c5ff",
+                    "primary-fixed": "#dbe1ff",
+                    "primary-container": "#0b63ff",
+                    "surface-dim": "#d8d9e6"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "xxl": "48px",
+                    "margin": "24px",
+                    "xl": "32px",
+                    "md": "16px",
+                    "xs": "4px",
+                    "gutter": "24px",
+                    "lg": "24px",
+                    "sm": "8px"
+            },
+            "fontFamily": {
+                    "body-md": [
+                            "Inter"
+                    ],
+                    "display-lg-mobile": [
+                            "Inter"
+                    ],
+                    "display-lg": [
+                            "Inter"
+                    ],
+                    "headline-md": [
+                            "Inter"
+                    ],
+                    "body-lg": [
+                            "Inter"
+                    ],
+                    "headline-lg": [
+                            "Inter"
+                    ],
+                    "caption": [
+                            "Inter"
+                    ],
+                    "display-md": [
+                            "Inter"
+                    ]
+            },
+            "fontSize": {
+                    "body-md": [
+                            "14px",
+                            {
+                                    "lineHeight": "20px",
+                                    "fontWeight": "400"
+                            }
+                    ],
+                    "display-lg-mobile": [
+                            "28px",
+                            {
+                                    "lineHeight": "36px",
+                                    "fontWeight": "800"
+                            }
+                    ],
+                    "display-lg": [
+                            "36px",
+                            {
+                                    "lineHeight": "44px",
+                                    "letterSpacing": "-0.02em",
+                                    "fontWeight": "800"
+                            }
+                    ],
+                    "headline-md": [
+                            "18px",
+                            {
+                                    "lineHeight": "24px",
+                                    "fontWeight": "600"
+                            }
+                    ],
+                    "body-lg": [
+                            "16px",
+                            {
+                                    "lineHeight": "24px",
+                                    "fontWeight": "400"
+                            }
+                    ],
+                    "headline-lg": [
+                            "24px",
+                            {
+                                    "lineHeight": "32px",
+                                    "fontWeight": "600"
+                            }
+                    ],
+                    "caption": [
+                            "12px",
+                            {
+                                    "lineHeight": "16px",
+                                    "letterSpacing": "0.01em",
+                                    "fontWeight": "500"
+                            }
+                    ],
+                    "display-md": [
+                            "28px",
+                            {
+                                    "lineHeight": "36px",
+                                    "letterSpacing": "-0.01em",
+                                    "fontWeight": "800"
+                            }
+                    ]
+            }
+    },
+        },
+      }
+    </script>
+<style>
+        .loading-skeleton {
+            animation: pulse 1.5s infinite ease-in-out;
+            background: linear-gradient(90deg, #f2f3ff 25%, #e1e1ee 50%, #f2f3ff 75%);
+            background-size: 200% 100%;
+        }
+        @keyframes pulse {
+            0% { background-position: 200% 0; }
+            100% { background-position: -200% 0; }
+        }
+        .reveal-up {
+            opacity: 0;
+            transform: translateY(20px);
+            animation: revealUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        @keyframes revealUp {
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .gauge-circle {
+            transition: stroke-dashoffset 1s ease-in-out;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md min-h-screen flex">
+<!-- Side Nav -->
+<nav class="hidden md:flex flex-col h-screen fixed left-0 top-0 pt-20 pb-6 z-40 bg-surface-container-low border-r border-outline-variant docked left-0 h-full w-64">
+<div class="px-6 mb-8">
+<h1 class="font-headline-sm text-headline-sm font-bold text-primary dark:text-primary-fixed">Analysis Engine</h1>
+<p class="font-caption text-caption text-on-surface-variant">v2.4.0 Active</p>
+</div>
+<div class="flex flex-col gap-2 flex-grow overflow-y-auto">
+<a class="flex items-center gap-3 text-on-surface-variant px-4 py-3 mx-2 hover:bg-surface-container-high transition-all duration-150 hover:translate-x-1 active:scale-98 rounded-lg font-body-md text-body-md" href="#">
+<span class="material-symbols-outlined" data-icon="home">home</span>
+                Home
+            </a>
+<a class="flex items-center gap-3 text-on-surface-variant px-4 py-3 mx-2 hover:bg-surface-container-high transition-all duration-150 hover:translate-x-1 active:scale-98 rounded-lg font-body-md text-body-md" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+                Dashboard
+            </a>
+<a class="flex items-center gap-3 bg-secondary-container text-on-secondary-container rounded-lg px-4 py-3 mx-2 font-body-md text-body-md shadow-sm" href="#">
+<span class="material-symbols-outlined" data-icon="description" data-weight="fill">description</span>
+                Analyze Text
+            </a>
+<a class="flex items-center gap-3 text-on-surface-variant px-4 py-3 mx-2 hover:bg-surface-container-high transition-all duration-150 hover:translate-x-1 active:scale-98 rounded-lg font-body-md text-body-md" href="#">
+<span class="material-symbols-outlined" data-icon="image_search">image_search</span>
+                Image Verification
+            </a>
+<a class="flex items-center gap-3 text-on-surface-variant px-4 py-3 mx-2 hover:bg-surface-container-high transition-all duration-150 hover:translate-x-1 active:scale-98 rounded-lg font-body-md text-body-md" href="#">
+<span class="material-symbols-outlined" data-icon="video_library">video_library</span>
+                Video Analysis
+            </a>
+<a class="flex items-center gap-3 text-on-surface-variant px-4 py-3 mx-2 hover:bg-surface-container-high transition-all duration-150 hover:translate-x-1 active:scale-98 rounded-lg font-body-md text-body-md" href="#">
+<span class="material-symbols-outlined" data-icon="share_reviews">share_reviews</span>
+                Social Analysis
+            </a>
+<a class="flex items-center gap-3 text-on-surface-variant px-4 py-3 mx-2 hover:bg-surface-container-high transition-all duration-150 hover:translate-x-1 active:scale-98 rounded-lg font-body-md text-body-md" href="#">
+<span class="material-symbols-outlined" data-icon="smart_toy">smart_toy</span>
+                AI Assistant
+            </a>
+<a class="flex items-center gap-3 text-on-surface-variant px-4 py-3 mx-2 hover:bg-surface-container-high transition-all duration-150 hover:translate-x-1 active:scale-98 rounded-lg font-body-md text-body-md" href="#">
+<span class="material-symbols-outlined" data-icon="info">info</span>
+                About
+            </a>
+</div>
+<div class="px-6 mt-auto pt-4">
+<button class="w-full bg-primary-container text-on-primary-container py-3 rounded-lg font-headline-md text-headline-md hover:bg-primary hover:text-on-primary transition-colors duration-150 shadow-sm">New Analysis</button>
+</div>
+</nav>
+<!-- Top Nav (Mobile & Contextual) -->
+<header class="flex justify-between items-center w-full px-6 py-3 z-50 bg-surface shadow-sm docked full-width top-0 fixed md:hidden">
+<div class="font-headline-md text-headline-md font-extrabold text-primary">VeritasAI</div>
+<div class="flex items-center gap-4 text-on-surface-variant">
+<span class="material-symbols-outlined cursor-pointer hover:bg-surface-container-low transition-colors duration-150 p-2 rounded-full" data-icon="search">search</span>
+<span class="material-symbols-outlined cursor-pointer hover:bg-surface-container-low transition-colors duration-150 p-2 rounded-full" data-icon="notifications">notifications</span>
+<img alt="User profile settings and logout" class="w-8 h-8 rounded-full border border-outline-variant object-cover" data-alt="A small circular profile picture of a professional user, neutral background, sharp focus, modern minimalist corporate style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC-plZSyvCoX9hZwmIavaIDMSjiRZT9PIYADqySGOjDY7fbFfizqya4Q3asCaXTK6sAvmuK6c5bqfQk0jEjccamZenxJ2E572buHAK6Iai8gyY8YLkNSE-tJgaSV5K2tIv_aslY3X6A6JXo085bphplr-Nwf1cjNtXKmrApatFpNiQ9B4AGYYAevpyGMnrKDI0iOlHADCb7LOlwXHXsBHZqu4xOGO78nrJy1wdyKEYBE2QHJuNKHmK2nhk8lAgou_DLQ8K-cypqQj5I"/>
+</div>
+</header>
+<!-- Main Content -->
+<main class="flex-1 md:ml-64 pt-20 md:pt-0 min-h-screen flex flex-col md:flex-row gap-gutter p-margin lg:p-xxl w-full max-w-[1400px] mx-auto">
+<!-- Left: Input Area -->
+<section class="flex-1 flex flex-col gap-md bg-surface-container-lowest rounded-xl shadow-[0_6px_20px_rgba(2,17,36,0.08)] p-xl">
+<div class="flex justify-between items-center">
+<h2 class="font-headline-lg text-headline-lg text-on-background">Analyze Text Content</h2>
+<button class="text-primary hover:bg-surface-container-low p-2 rounded-lg transition-colors flex items-center gap-2 font-caption text-caption">
+<span class="material-symbols-outlined text-sm" data-icon="clear_all">clear_all</span>
+                    Clear
+                </button>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant">Paste the article, claim, or text block below for comprehensive AI verification and sentiment extraction.</p>
+<div class="relative flex-1 min-h-[400px]">
+<textarea class="w-full h-full p-lg rounded-[10px] border border-outline-variant bg-surface focus:border-primary focus:ring-4 focus:ring-primary/20 transition-all duration-150 resize-none font-body-lg text-body-lg text-on-background placeholder:text-outline" id="analyzeInput" placeholder="Enter text to analyze..."></textarea>
+<div class="absolute bottom-4 right-4 font-caption text-caption text-outline">
+<span id="charCount">0</span> / 5000
+                </div>
+</div>
+<div class="flex justify-end pt-sm">
+<button class="bg-primary-container text-on-primary-container font-headline-md text-headline-md px-8 py-3 rounded-lg shadow-sm hover:bg-primary hover:text-on-primary active:scale-[0.98] transition-all duration-150 flex items-center gap-2" id="analyzeBtn">
+<span class="material-symbols-outlined" data-icon="troubleshoot">troubleshoot</span>
+                    Run Analysis
+                </button>
+</div>
+</section>
+<!-- Right: Results Panel -->
+<section class="w-full md:w-[400px] lg:w-[480px] flex flex-col gap-lg">
+<!-- Initial State (Empty/Loading Placeholder) -->
+<div class="flex-1 bg-surface-container-lowest rounded-xl border border-outline-variant border-dashed p-xl flex flex-col items-center justify-center text-center gap-md" id="resultsInitial">
+<span class="material-symbols-outlined text-4xl text-outline-variant" data-icon="analytics">analytics</span>
+<p class="font-body-lg text-body-lg text-on-surface-variant">Results will appear here once analysis is complete.</p>
+</div>
+<!-- Loading State -->
+<div class="hidden flex-col gap-lg reveal-up" id="resultsLoading">
+<div class="bg-surface-container-lowest rounded-xl shadow-[0_6px_20px_rgba(2,17,36,0.08)] p-xl border-l-4 border-outline-variant flex gap-4 items-center">
+<div class="w-16 h-16 rounded-full loading-skeleton"></div>
+<div class="flex-1 space-y-3">
+<div class="h-6 w-1/2 rounded loading-skeleton"></div>
+<div class="h-4 w-3/4 rounded loading-skeleton"></div>
+</div>
+</div>
+<div class="bg-surface-container-lowest rounded-xl shadow-[0_6px_20px_rgba(2,17,36,0.08)] p-xl space-y-4">
+<div class="h-5 w-1/3 rounded loading-skeleton mb-6"></div>
+<div class="h-12 w-full rounded loading-skeleton"></div>
+<div class="h-12 w-full rounded loading-skeleton"></div>
+</div>
+</div>
+<!-- Populated Results -->
+<div class="hidden flex-col gap-lg reveal-up" id="resultsPopulated">
+<!-- Verdict Card -->
+<div class="bg-surface-container-lowest rounded-xl shadow-[0_6px_20px_rgba(2,17,36,0.08)] p-xl border-l-4 border-error relative overflow-hidden group hover:-translate-y-1 transition-transform duration-150">
+<div class="absolute top-0 right-0 p-4 opacity-10">
+<span class="material-symbols-outlined text-6xl text-error" data-icon="warning">warning</span>
+</div>
+<div class="flex justify-between items-start mb-6">
+<div>
+<h3 class="font-headline-md text-headline-md text-on-background mb-1">Overall Verdict</h3>
+<div class="inline-flex items-center gap-2 bg-error-container text-on-error-container px-3 py-1 rounded-full font-caption text-caption">
+<span class="material-symbols-outlined text-[16px]" data-icon="error">error</span>
+                                Low Credibility
+                            </div>
+</div>
+<!-- Confidence Gauge -->
+<div class="relative w-16 h-16 flex items-center justify-center">
+<svg class="w-full h-full transform -rotate-90" viewbox="0 0 36 36">
+<path class="text-surface-variant stroke-current" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke-width="3"></path>
+<path class="text-error stroke-current gauge-circle" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" id="gaugeProgress" stroke-dasharray="100, 100" stroke-dashoffset="100" stroke-linecap="round" stroke-width="3"></path>
+</svg>
+<div class="absolute flex flex-col items-center justify-center">
+<span class="font-headline-md text-headline-md text-on-background leading-none">32%</span>
+<span class="font-caption text-caption text-outline leading-none mt-1">Conf.</span>
+</div>
+</div>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant">The analyzed text exhibits strong indicators of emotional manipulation and lacks verifiable factual grounding in authoritative sources.</p>
+</div>
+<!-- Sentiment & Style -->
+<div class="bg-surface-container-lowest rounded-xl shadow-[0_6px_20px_rgba(2,17,36,0.08)] p-xl border-l-4 border-primary">
+<h3 class="font-headline-md text-headline-md text-on-background mb-4">Linguistic Profile</h3>
+<div class="grid grid-cols-2 gap-4">
+<div class="bg-surface-container-low p-3 rounded-lg border border-outline-variant">
+<span class="block font-caption text-caption text-outline mb-1">Primary Sentiment</span>
+<div class="flex items-center gap-2 font-headline-md text-headline-md text-tertiary">
+<span class="material-symbols-outlined text-[20px]" data-icon="sentiment_very_dissatisfied">sentiment_very_dissatisfied</span>
+                                Negative
+                            </div>
+</div>
+<div class="bg-surface-container-low p-3 rounded-lg border border-outline-variant">
+<span class="block font-caption text-caption text-outline mb-1">Writing Style</span>
+<div class="flex items-center gap-2 font-headline-md text-headline-md text-on-background">
+<span class="material-symbols-outlined text-[20px]" data-icon="campaign">campaign</span>
+                                Sensationalist
+                            </div>
+</div>
+</div>
+</div>
+<!-- Suspicious Phrases -->
+<div class="bg-surface-container-lowest rounded-xl shadow-[0_6px_20px_rgba(2,17,36,0.08)] p-xl border-l-4 border-tertiary flex-1">
+<h3 class="font-headline-md text-headline-md text-on-background mb-4 flex items-center gap-2">
+<span class="material-symbols-outlined" data-icon="find_in_page">find_in_page</span>
+                        Flagged Phrases
+                    </h3>
+<div class="space-y-3">
+<div class="p-3 bg-surface rounded-lg border border-outline-variant hover:border-tertiary transition-colors">
+<p class="font-body-md text-body-md text-on-background mb-2">"...the hidden truth they don't want you to know..."</p>
+<div class="inline-flex bg-surface-variant text-on-surface-variant px-2 py-1 rounded font-caption text-caption items-center gap-1">
+<span class="material-symbols-outlined text-[14px]" data-icon="psychology">psychology</span>
+                                Conspiratorial Framing
+                            </div>
+</div>
+<div class="p-3 bg-surface rounded-lg border border-outline-variant hover:border-tertiary transition-colors">
+<p class="font-body-md text-body-md text-on-background mb-2">"...experts are completely baffled..."</p>
+<div class="inline-flex bg-surface-variant text-on-surface-variant px-2 py-1 rounded font-caption text-caption items-center gap-1">
+<span class="material-symbols-outlined text-[14px]" data-icon="exclamation">exclamation</span>
+                                Hyperbolic Language
+                            </div>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const textarea = document.getElementById('analyzeInput');
+            const charCount = document.getElementById('charCount');
+            const analyzeBtn = document.getElementById('analyzeBtn');
+            
+            const resultsInitial = document.getElementById('resultsInitial');
+            const resultsLoading = document.getElementById('resultsLoading');
+            const resultsPopulated = document.getElementById('resultsPopulated');
+            const gaugeProgress = document.getElementById('gaugeProgress');
+
+            // Character count
+            textarea.addEventListener('input', () => {
+                charCount.textContent = textarea.value.length;
+            });
+
+            // Simulate Analysis
+            analyzeBtn.addEventListener('click', () => {
+                if (textarea.value.trim().length === 0) return;
+
+                // UI State: Loading
+                resultsInitial.style.display = 'none';
+                resultsPopulated.style.display = 'none';
+                resultsLoading.style.display = 'flex';
+                analyzeBtn.disabled = true;
+                analyzeBtn.classList.add('opacity-75');
+
+                // Simulate API call
+                setTimeout(() => {
+                    resultsLoading.style.display = 'none';
+                    resultsPopulated.style.display = 'flex';
+                    analyzeBtn.disabled = false;
+                    analyzeBtn.classList.remove('opacity-75');
+
+                    // Animate gauge
+                    setTimeout(() => {
+                        gaugeProgress.style.strokeDashoffset = '68'; // 32%
+                    }, 100);
+                }, 1500);
+            });
+        });
+    </script>
+</body></html>

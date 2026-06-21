@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Sign Up - VeritasAI</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "inverse-surface": "#2e303a",
+                        "tertiary-fixed-dim": "#ffb59d",
+                        "on-secondary-fixed": "#00201b",
+                        "on-primary-container": "#f5f4ff",
+                        "error-container": "#ffdad6",
+                        "outline-variant": "#c2c6d8",
+                        "tertiary-container": "#ca4000",
+                        "error": "#ba1a1a",
+                        "surface-tint": "#0053db",
+                        "inverse-on-surface": "#eff0fd",
+                        "on-secondary-fixed-variant": "#005045",
+                        "primary-fixed-dim": "#b4c5ff",
+                        "on-background": "#191b24",
+                        "on-tertiary-fixed": "#390c00",
+                        "on-primary-fixed": "#00174b",
+                        "surface-container-lowest": "#ffffff",
+                        "outline": "#737687",
+                        "primary": "#004dcd",
+                        "background": "#faf8ff",
+                        "secondary-fixed-dim": "#41ddc2",
+                        "on-tertiary-container": "#fff3ef",
+                        "on-surface-variant": "#424656",
+                        "surface-container-high": "#e7e7f4",
+                        "surface-container-highest": "#e1e1ee",
+                        "on-secondary-container": "#007262",
+                        "surface-container-low": "#f2f3ff",
+                        "surface-bright": "#faf8ff",
+                        "on-error": "#ffffff",
+                        "on-primary-fixed-variant": "#003ea8",
+                        "surface-variant": "#e1e1ee",
+                        "tertiary-fixed": "#ffdbd0",
+                        "secondary-container": "#65fade",
+                        "on-secondary": "#ffffff",
+                        "surface": "#faf8ff",
+                        "secondary": "#006b5c",
+                        "on-tertiary-fixed-variant": "#832600",
+                        "on-surface": "#191b24",
+                        "on-tertiary": "#ffffff",
+                        "on-error-container": "#93000a",
+                        "tertiary": "#a03100",
+                        "on-primary": "#ffffff",
+                        "surface-container": "#ecedfa",
+                        "secondary-fixed": "#65fade",
+                        "inverse-primary": "#b4c5ff",
+                        "primary-fixed": "#dbe1ff",
+                        "primary-container": "#0b63ff",
+                        "surface-dim": "#d8d9e6"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "xxl": "48px",
+                        "margin": "24px",
+                        "xl": "32px",
+                        "md": "16px",
+                        "xs": "4px",
+                        "gutter": "24px",
+                        "lg": "24px",
+                        "sm": "8px"
+                    },
+                    "fontFamily": {
+                        "body-md": ["Inter"],
+                        "display-lg-mobile": ["Inter"],
+                        "display-lg": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "caption": ["Inter"],
+                        "display-md": ["Inter"]
+                    },
+                    "fontSize": {
+                        "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "display-lg-mobile": ["28px", { "lineHeight": "36px", "fontWeight": "800" }],
+                        "display-lg": ["36px", { "lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "800" }],
+                        "headline-md": ["18px", { "lineHeight": "24px", "fontWeight": "600" }],
+                        "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "headline-lg": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "caption": ["12px", { "lineHeight": "16px", "letterSpacing": "0.01em", "fontWeight": "500" }],
+                        "display-md": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.01em", "fontWeight": "800" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #faf8ff;
+        }
+        
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(225, 225, 238, 0.5);
+            box-shadow: 0 12px 32px rgba(2, 17, 36, 0.08);
+        }
+
+        .input-field {
+            transition: all 150ms ease-in-out;
+        }
+
+        .input-field:focus {
+            border-color: #004dcd;
+            box-shadow: 0 0 0 4px rgba(0, 77, 205, 0.1);
+        }
+
+        .btn-primary {
+            transition: all 150ms ease-in-out;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(0, 77, 205, 0.2);
+        }
+
+        .btn-primary:active {
+            transform: scale(0.98);
+        }
+
+        /* Password strength meter transitions */
+        .strength-bar {
+            transition: width 300ms ease-in-out, background-color 300ms ease-in-out;
+        }
+
+        /* Ambient background pattern */
+        .bg-pattern {
+            background-image: radial-gradient(#c2c6d8 1px, transparent 1px);
+            background-size: 24px 24px;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex text-on-surface bg-background selection:bg-primary-fixed selection:text-on-primary-fixed">
+<!-- Left Side: Illustration / Brand Story -->
+<div class="hidden lg:flex lg:w-1/2 relative overflow-hidden bg-surface-container-high border-r border-outline-variant">
+<!-- Abstract verification graphic -->
+<div class="absolute inset-0 bg-pattern opacity-40"></div>
+<div class="absolute inset-0 flex items-center justify-center p-xxl z-10">
+<div class="w-full max-w-lg">
+<img class="w-full h-auto object-contain drop-shadow-2xl opacity-90 transition-transform duration-700 hover:scale-[1.02]" data-alt="A highly detailed, professional illustration representing digital verification, data analysis, and truth in a modern light-mode corporate setting. The composition features abstract geometric shapes, subtle grid lines, and glowing nodes interconnected by fine blue and teal lines on a pristine white and soft gray background. The overall mood is authoritative, precise, and systematic, conveying trust and technological sophistication." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBaHc1XbyKSwU735igUI7actkfNEdMpaZbsdC48yGRlpdY7zFRu0sVOL1HAKYygMopgImsYa3WSAUCGEEuyrYThGfr6_W3iMCoN0m1-rZ6n1BKZHLAkTjBnAfCvJu4PsBxNfReOy7hJET3rUAqQM_5SdqScPhHuXbckTsZrkmLhvyqC03r8o8Dq59I7b1B3GmV4yCpMReYcvdvIRA-EscJIarSdYUTYUA54zlAmeKdcnJNF5CrrAkkwB6OIsIIVC_rw6SU04Jyq9ewc"/>
+</div>
+</div>
+<!-- Overlay text -->
+<div class="absolute bottom-0 left-0 w-full p-xxl z-20 bg-gradient-to-t from-surface-container-high via-surface-container-high/80 to-transparent">
+<div class="max-w-md">
+<h2 class="font-display-md text-display-md text-on-surface mb-md">Establish Absolute Truth.</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant">Join VeritasAI to access systematic, impartial analysis tools designed to cut through information noise with clinical precision.</p>
+</div>
+</div>
+</div>
+<!-- Right Side: Sign Up Form -->
+<div class="w-full lg:w-1/2 flex items-center justify-center p-gutter lg:p-xxl bg-surface relative z-10">
+<div class="w-full max-w-md glass-panel p-xl rounded-xl">
+<!-- Logo Header -->
+<div class="mb-xl flex flex-col items-center sm:items-start text-center sm:text-left">
+<img alt="VeritasAI Logo" class="h-12 w-auto mb-lg" src="https://www.gstatic.com/labs-code/stitch/stitch-placeholder-300x300.svg"/>
+<h1 class="font-display-md text-display-md text-on-surface mb-sm">Create an Account</h1>
+<p class="font-body-md text-body-md text-on-surface-variant">Start your journey towards verified intelligence.</p>
+</div>
+<form class="space-y-lg" id="signup-form">
+<!-- Username -->
+<div>
+<label class="block font-caption text-caption text-on-surface mb-xs uppercase tracking-wider" for="username">Username</label>
+<div class="relative">
+<div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+<span class="material-symbols-outlined text-outline text-body-lg">person</span>
+</div>
+<input class="input-field block w-full pl-10 pr-3 py-2 bg-surface-container-lowest border border-outline-variant rounded-lg font-body-md text-body-md text-on-surface placeholder-outline focus:ring-0" id="username" name="username" placeholder="johndoe_analyst" required="" type="text"/>
+</div>
+</div>
+<!-- Email -->
+<div>
+<label class="block font-caption text-caption text-on-surface mb-xs uppercase tracking-wider" for="email">Email Address</label>
+<div class="relative">
+<div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+<span class="material-symbols-outlined text-outline text-body-lg">mail</span>
+</div>
+<input class="input-field block w-full pl-10 pr-3 py-2 bg-surface-container-lowest border border-outline-variant rounded-lg font-body-md text-body-md text-on-surface placeholder-outline focus:ring-0" id="email" name="email" placeholder="name@organization.com" required="" type="email"/>
+</div>
+</div>
+<!-- Password -->
+<div>
+<label class="block font-caption text-caption text-on-surface mb-xs uppercase tracking-wider" for="password">Password</label>
+<div class="relative">
+<div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+<span class="material-symbols-outlined text-outline text-body-lg">lock</span>
+</div>
+<input class="input-field block w-full pl-10 pr-10 py-2 bg-surface-container-lowest border border-outline-variant rounded-lg font-body-md text-body-md text-on-surface placeholder-outline focus:ring-0" id="password" name="password" placeholder="••••••••" required="" type="password"/>
+<button class="absolute inset-y-0 right-0 pr-3 flex items-center text-outline hover:text-on-surface-variant transition-colors" id="toggle-password" type="button">
+<span class="material-symbols-outlined text-body-lg" id="password-icon">visibility_off</span>
+</button>
+</div>
+<!-- Password Strength Meter -->
+<div class="mt-2">
+<div class="flex justify-between items-center mb-1">
+<span class="font-caption text-caption text-on-surface-variant" id="strength-text">Password Strength</span>
+</div>
+<div class="w-full h-1 bg-surface-variant rounded-full overflow-hidden flex gap-1">
+<div class="h-full w-0 strength-bar bg-error" id="strength-1"></div>
+<div class="h-full w-0 strength-bar bg-tertiary" id="strength-2"></div>
+<div class="h-full w-0 strength-bar bg-secondary" id="strength-3"></div>
+<div class="h-full w-0 strength-bar bg-primary" id="strength-4"></div>
+</div>
+<p class="font-caption text-caption text-outline mt-1 hidden" id="password-hint">Must contain at least 8 characters, a number, and a special character.</p>
+</div>
+</div>
+<!-- Confirm Password -->
+<div>
+<label class="block font-caption text-caption text-on-surface mb-xs uppercase tracking-wider" for="confirm-password">Confirm Password</label>
+<div class="relative">
+<div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+<span class="material-symbols-outlined text-outline text-body-lg">lock_reset</span>
+</div>
+<input class="input-field block w-full pl-10 pr-3 py-2 bg-surface-container-lowest border border-outline-variant rounded-lg font-body-md text-body-md text-on-surface placeholder-outline focus:ring-0" id="confirm-password" name="confirm-password" placeholder="••••••••" required="" type="password"/>
+</div>
+<p class="font-caption text-caption text-error mt-1 hidden" id="match-error">Passwords do not match.</p>
+</div>
+<!-- Terms -->
+<div class="flex items-start">
+<div class="flex items-center h-5">
+<input class="w-4 h-4 rounded border-outline-variant text-primary focus:ring-primary focus:ring-2 bg-surface-container-lowest cursor-pointer" id="terms" name="terms" required="" type="checkbox"/>
+</div>
+<div class="ml-3 text-sm">
+<label class="font-body-md text-body-md text-on-surface-variant cursor-pointer" for="terms">
+                            I agree to the <a class="font-headline-md text-body-md text-primary hover:text-on-primary-fixed-variant transition-colors underline-offset-2 hover:underline" href="#">Terms of Service</a> and <a class="font-headline-md text-body-md text-primary hover:text-on-primary-fixed-variant transition-colors underline-offset-2 hover:underline" href="#">Privacy Policy</a>.
+                        </label>
+</div>
+</div>
+<!-- Submit Button -->
+<button class="btn-primary w-full flex justify-center items-center py-2.5 px-4 border border-transparent rounded-lg shadow-sm font-headline-md text-headline-md text-on-primary bg-primary-container focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary" type="submit">
+                    Create Account
+                    <span class="material-symbols-outlined ml-2 text-body-lg">arrow_forward</span>
+</button>
+</form>
+<div class="mt-lg text-center">
+<p class="font-body-md text-body-md text-on-surface-variant">
+                    Already have an account? 
+                    <a class="font-headline-md text-body-md text-primary hover:text-on-primary-fixed-variant transition-colors" href="#">Sign in here</a>
+</p>
+</div>
+</div>
+</div>
+<script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const passwordInput = document.getElementById('password');
+            const togglePasswordBtn = document.getElementById('toggle-password');
+            const passwordIcon = document.getElementById('password-icon');
+            
+            const confirmPasswordInput = document.getElementById('confirm-password');
+            const matchError = document.getElementById('match-error');
+            
+            const s1 = document.getElementById('strength-1');
+            const s2 = document.getElementById('strength-2');
+            const s3 = document.getElementById('strength-3');
+            const s4 = document.getElementById('strength-4');
+            const strengthText = document.getElementById('strength-text');
+            const hint = document.getElementById('password-hint');
+
+            // Toggle password visibility
+            togglePasswordBtn.addEventListener('click', () => {
+                const type = passwordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+                passwordInput.setAttribute('type', type);
+                passwordIcon.textContent = type === 'password' ? 'visibility_off' : 'visibility';
+            });
+
+            // Password strength meter logic
+            passwordInput.addEventListener('input', () => {
+                const val = passwordInput.value;
+                let strength = 0;
+
+                if (val.length > 0) hint.classList.remove('hidden');
+                else hint.classList.add('hidden');
+
+                if (val.length >= 8) strength += 1;
+                if (val.match(/[a-z]+/)) strength += 1;
+                if (val.match(/[A-Z]+/)) strength += 1;
+                if (val.match(/[0-9]+/)) strength += 1;
+                if (val.match(/[$@#&!]+/)) strength += 1;
+
+                // Reset bars
+                s1.style.width = '0';
+                s2.style.width = '0';
+                s3.style.width = '0';
+                s4.style.width = '0';
+
+                if (val.length === 0) {
+                    strengthText.textContent = "Password Strength";
+                    strengthText.className = "font-caption text-caption text-on-surface-variant";
+                } else if (strength <= 2) {
+                    s1.style.width = '100%';
+                    strengthText.textContent = "Weak";
+                    strengthText.className = "font-caption text-caption text-error";
+                } else if (strength === 3 || strength === 4) {
+                    s1.style.width = '100%';
+                    s2.style.width = '100%';
+                    s1.className = "h-full strength-bar bg-tertiary";
+                    s2.className = "h-full strength-bar bg-tertiary";
+                    strengthText.textContent = "Fair";
+                    strengthText.className = "font-caption text-caption text-tertiary";
+                } else if (strength >= 5) {
+                    s1.style.width = '100%';
+                    s2.style.width = '100%';
+                    s3.style.width = '100%';
+                    s4.style.width = '100%';
+                    s1.className = "h-full strength-bar bg-secondary";
+                    s2.className = "h-full strength-bar bg-secondary";
+                    s3.className = "h-full strength-bar bg-secondary";
+                    s4.className = "h-full strength-bar bg-secondary";
+                    strengthText.textContent = "Strong";
+                    strengthText.className = "font-caption text-caption text-secondary";
+                    hint.classList.add('hidden');
+                }
+                
+                checkMatch();
+            });
+
+            // Confirm password matching
+            confirmPasswordInput.addEventListener('input', checkMatch);
+
+            function checkMatch() {
+                if (confirmPasswordInput.value.length > 0 && confirmPasswordInput.value !== passwordInput.value) {
+                    matchError.classList.remove('hidden');
+                    confirmPasswordInput.classList.add('border-error');
+                    confirmPasswordInput.classList.remove('border-outline-variant');
+                } else {
+                    matchError.classList.add('hidden');
+                    confirmPasswordInput.classList.remove('border-error');
+                    confirmPasswordInput.classList.add('border-outline-variant');
+                }
+            }
+
+            // Form submission
+            document.getElementById('signup-form').addEventListener('submit', (e) => {
+                e.preventDefault();
+                if (passwordInput.value !== confirmPasswordInput.value) {
+                    confirmPasswordInput.focus();
+                    return;
+                }
+                // Simulate form submission
+                const btn = e.target.querySelector('button[type="submit"]');
+                const originalText = btn.innerHTML;
+                btn.innerHTML = '<span class="material-symbols-outlined animate-spin mr-2">progress_activity</span> Processing...';
+                btn.disabled = true;
+                
+                setTimeout(() => {
+                    btn.innerHTML = originalText;
+                    btn.disabled = false;
+                    alert('Sign up simulation complete.');
+                }, 1500);
+            });
+        });
+    </script>
+</body></html>

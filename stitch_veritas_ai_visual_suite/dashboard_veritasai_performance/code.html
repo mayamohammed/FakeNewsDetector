@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Dashboard - VeritasAI</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "inverse-surface": "#2e303a",
+                        "tertiary-fixed-dim": "#ffb59d",
+                        "on-secondary-fixed": "#00201b",
+                        "on-primary-container": "#f5f4ff",
+                        "error-container": "#ffdad6",
+                        "outline-variant": "#c2c6d8",
+                        "tertiary-container": "#ca4000",
+                        "error": "#ba1a1a",
+                        "surface-tint": "#0053db",
+                        "inverse-on-surface": "#eff0fd",
+                        "on-secondary-fixed-variant": "#005045",
+                        "primary-fixed-dim": "#b4c5ff",
+                        "on-background": "#191b24",
+                        "on-tertiary-fixed": "#390c00",
+                        "on-primary-fixed": "#00174b",
+                        "surface-container-lowest": "#ffffff",
+                        "outline": "#737687",
+                        "primary": "#004dcd",
+                        "background": "#faf8ff",
+                        "secondary-fixed-dim": "#41ddc2",
+                        "on-tertiary-container": "#fff3ef",
+                        "on-surface-variant": "#424656",
+                        "surface-container-high": "#e7e7f4",
+                        "surface-container-highest": "#e1e1ee",
+                        "on-secondary-container": "#007262",
+                        "surface-container-low": "#f2f3ff",
+                        "surface-bright": "#faf8ff",
+                        "on-error": "#ffffff",
+                        "on-primary-fixed-variant": "#003ea8",
+                        "surface-variant": "#e1e1ee",
+                        "tertiary-fixed": "#ffdbd0",
+                        "secondary-container": "#65fade",
+                        "on-secondary": "#ffffff",
+                        "surface": "#faf8ff",
+                        "secondary": "#006b5c",
+                        "on-tertiary-fixed-variant": "#832600",
+                        "on-surface": "#191b24",
+                        "on-tertiary": "#ffffff",
+                        "on-error-container": "#93000a",
+                        "tertiary": "#a03100",
+                        "on-primary": "#ffffff",
+                        "surface-container": "#ecedfa",
+                        "secondary-fixed": "#65fade",
+                        "inverse-primary": "#b4c5ff",
+                        "primary-fixed": "#dbe1ff",
+                        "primary-container": "#0b63ff",
+                        "surface-dim": "#d8d9e6"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "xxl": "48px",
+                        "margin": "24px",
+                        "xl": "32px",
+                        "md": "16px",
+                        "xs": "4px",
+                        "gutter": "24px",
+                        "lg": "24px",
+                        "sm": "8px"
+                    },
+                    "fontFamily": {
+                        "body-md": ["Inter"],
+                        "display-lg-mobile": ["Inter"],
+                        "display-lg": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "caption": ["Inter"],
+                        "display-md": ["Inter"]
+                    },
+                    "fontSize": {
+                        "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "display-lg-mobile": ["28px", { "lineHeight": "36px", "fontWeight": "800" }],
+                        "display-lg": ["36px", { "lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "800" }],
+                        "headline-md": ["18px", { "lineHeight": "24px", "fontWeight": "600" }],
+                        "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "headline-lg": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "caption": ["12px", { "lineHeight": "16px", "letterSpacing": "0.01em", "fontWeight": "500" }],
+                        "display-md": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.01em", "fontWeight": "800" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body {
+            background-color: #faf8ff; /* surface */
+        }
+        
+        /* Ambient Shadows */
+        .shadow-level-1 {
+            box-shadow: 0 6px 20px rgba(2, 17, 36, 0.08);
+        }
+        .shadow-level-2 {
+            box-shadow: 0 12px 32px rgba(2, 17, 36, 0.12);
+        }
+
+        /* Chart Placeholder Gradients */
+        .chart-gradient-line {
+            background: linear-gradient(180deg, rgba(11, 99, 255, 0.1) 0%, rgba(250, 248, 255, 0) 100%);
+        }
+    </style>
+</head>
+<body class="text-on-surface font-body-md bg-surface antialiased flex h-screen overflow-hidden">
+<!-- SideNavBar -->
+<nav class="hidden md:flex flex-col h-screen fixed left-0 top-0 pt-20 pb-6 z-40 bg-surface-container-low dark:bg-inverse-surface border-r border-outline-variant dark:border-outline docked left-0 h-full w-64 flat no shadows">
+<div class="px-6 mb-8 flex flex-col gap-2">
+<h2 class="font-headline-sm text-headline-sm font-bold text-primary dark:text-primary-fixed">Analysis Engine</h2>
+<p class="font-caption text-caption text-on-surface-variant">v2.4.0 Active</p>
+</div>
+<button class="mx-4 mb-6 bg-primary-container text-on-primary-container font-headline-md text-headline-md py-3 rounded-lg shadow-sm hover:scale-95 transition-transform duration-150 flex items-center justify-center gap-2">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">add</span>
+            New Analysis
+        </button>
+<div class="flex-1 overflow-y-auto w-full">
+<ul class="flex flex-col gap-1 w-full">
+<li>
+<a class="flex items-center gap-3 text-on-surface-variant dark:text-outline-variant px-4 py-3 mx-2 hover:bg-surface-container-high dark:hover:bg-surface-variant transition-all duration-150 hover:translate-x-1 active:scale-98 rounded-lg font-body-md text-body-md" href="#">
+<span class="material-symbols-outlined">home</span>
+                        Home
+                    </a>
+</li>
+<li>
+<a class="flex items-center gap-3 bg-secondary-container text-on-secondary-container dark:bg-secondary dark:text-on-secondary rounded-lg px-4 py-3 mx-2 hover:bg-surface-container-high dark:hover:bg-surface-variant transition-all duration-150 hover:translate-x-1 active:scale-98 font-body-md text-body-md font-bold" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">dashboard</span>
+                        Dashboard
+                    </a>
+</li>
+<li>
+<a class="flex items-center gap-3 text-on-surface-variant dark:text-outline-variant px-4 py-3 mx-2 hover:bg-surface-container-high dark:hover:bg-surface-variant transition-all duration-150 hover:translate-x-1 active:scale-98 rounded-lg font-body-md text-body-md" href="#">
+<span class="material-symbols-outlined">description</span>
+                        Analyze Text
+                    </a>
+</li>
+<li>
+<a class="flex items-center gap-3 text-on-surface-variant dark:text-outline-variant px-4 py-3 mx-2 hover:bg-surface-container-high dark:hover:bg-surface-variant transition-all duration-150 hover:translate-x-1 active:scale-98 rounded-lg font-body-md text-body-md" href="#">
+<span class="material-symbols-outlined">image_search</span>
+                        Image Verification
+                    </a>
+</li>
+<li>
+<a class="flex items-center gap-3 text-on-surface-variant dark:text-outline-variant px-4 py-3 mx-2 hover:bg-surface-container-high dark:hover:bg-surface-variant transition-all duration-150 hover:translate-x-1 active:scale-98 rounded-lg font-body-md text-body-md" href="#">
+<span class="material-symbols-outlined">video_library</span>
+                        Video Analysis
+                    </a>
+</li>
+<li>
+<a class="flex items-center gap-3 text-on-surface-variant dark:text-outline-variant px-4 py-3 mx-2 hover:bg-surface-container-high dark:hover:bg-surface-variant transition-all duration-150 hover:translate-x-1 active:scale-98 rounded-lg font-body-md text-body-md" href="#">
+<span class="material-symbols-outlined">share_reviews</span>
+                        Social Analysis
+                    </a>
+</li>
+<li>
+<a class="flex items-center gap-3 text-on-surface-variant dark:text-outline-variant px-4 py-3 mx-2 hover:bg-surface-container-high dark:hover:bg-surface-variant transition-all duration-150 hover:translate-x-1 active:scale-98 rounded-lg font-body-md text-body-md" href="#">
+<span class="material-symbols-outlined">smart_toy</span>
+                        AI Assistant
+                    </a>
+</li>
+<li>
+<a class="flex items-center gap-3 text-on-surface-variant dark:text-outline-variant px-4 py-3 mx-2 hover:bg-surface-container-high dark:hover:bg-surface-variant transition-all duration-150 hover:translate-x-1 active:scale-98 rounded-lg font-body-md text-body-md mt-auto" href="#">
+<span class="material-symbols-outlined">info</span>
+                        About
+                    </a>
+</li>
+</ul>
+</div>
+</nav>
+<!-- Main Content Area -->
+<div class="flex-1 flex flex-col md:ml-64 h-screen">
+<!-- TopNavBar -->
+<header class="flex justify-between items-center w-full px-6 py-3 z-50 bg-surface dark:bg-inverse-surface shadow-sm docked full-width top-0 h-16">
+<div class="flex items-center gap-4">
+<button class="md:hidden text-on-surface-variant">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<h1 class="font-headline-md text-headline-md font-extrabold text-primary dark:text-primary-fixed">VeritasAI</h1>
+</div>
+<div class="flex-1 max-w-md mx-6 hidden md:flex items-center bg-surface-container-low rounded-full px-4 py-2 border border-outline-variant focus-within:border-primary focus-within:ring-2 focus-within:ring-primary/20 transition-all duration-150">
+<span class="material-symbols-outlined text-outline mr-2">search</span>
+<input class="bg-transparent border-none outline-none w-full font-body-md text-body-md text-on-surface placeholder:text-outline" placeholder="Search analyses, sources..." type="text"/>
+</div>
+<div class="flex items-center gap-4">
+<button class="text-on-surface-variant hover:bg-surface-container-low dark:hover:bg-surface-variant transition-colors duration-150 p-2 rounded-full active:scale-95">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<div class="w-8 h-8 rounded-full bg-primary-fixed overflow-hidden border border-outline-variant cursor-pointer hover:opacity-80 transition-opacity">
+<img alt="User profile settings and logout" class="w-full h-full object-cover" data-alt="A professional headshot of a data analyst in a bright, modern corporate office. They are wearing a sharp navy blue blazer over a crisp white shirt. The lighting is soft and natural, emphasizing a trustworthy and competent demeanor. The background features subtle, blurred architectural lines of a contemporary tech workspace." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAYcPkt6uY5wtMe9kHET0ezQ32onqtA911ddB86zZCO1e6MvD8Nr1Siv-nTiycKAUyghfebgqlYK2XUEfy982I8sCYHJuC0eDFhnGXReIPC2C3isOrsS6iMlYH1X2RXjDtXrnXL7VZoNoMdSxiGc--PUyFswv3kncPejwdSdQV5SebsTMiSLFRVtV87DCptT_bJX36F30no-o1CLh7wpdDtrTVM7ZUUCgD2bX51JJmCEfKHTJW9EV6rU2JTtXhVMYYxR9940bKYmdPp"/>
+</div>
+</div>
+</header>
+<!-- Dashboard Canvas -->
+<main class="flex-1 overflow-y-auto p-4 md:p-6 lg:p-8">
+<div class="max-w-[1200px] mx-auto w-full flex flex-col gap-6 md:gap-8">
+<!-- Page Header & Filters -->
+<div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+<div>
+<h2 class="font-display-md text-display-md text-on-background">Dashboard Overview</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1">Real-time metrics and system analysis status.</p>
+</div>
+<div class="flex flex-wrap gap-3">
+<div class="flex items-center bg-surface-container-lowest border border-outline-variant rounded-lg px-3 py-2 shadow-sm hover:-translate-y-[1px] transition-transform duration-150">
+<span class="material-symbols-outlined text-outline text-[18px] mr-2">calendar_today</span>
+<select class="bg-transparent border-none outline-none font-body-md text-body-md text-on-surface pr-4 cursor-pointer">
+<option>Last 7 Days</option>
+<option>Last 30 Days</option>
+<option>This Quarter</option>
+<option>Year to Date</option>
+</select>
+</div>
+<div class="flex items-center bg-surface-container-lowest border border-outline-variant rounded-lg px-3 py-2 shadow-sm hover:-translate-y-[1px] transition-transform duration-150">
+<span class="material-symbols-outlined text-outline text-[18px] mr-2">filter_alt</span>
+<select class="bg-transparent border-none outline-none font-body-md text-body-md text-on-surface pr-4 cursor-pointer">
+<option>All Statuses</option>
+<option>Verified Real</option>
+<option>Flagged Fake</option>
+<option>Pending Review</option>
+</select>
+</div>
+</div>
+</div>
+<!-- Metrics Grid -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<!-- Metric 1 -->
+<div class="bg-surface-container-lowest rounded-xl p-6 shadow-level-1 border-l-4 border-primary hover:-translate-y-1 transition-transform duration-150">
+<div class="flex justify-between items-start mb-4">
+<h3 class="font-headline-md text-headline-md text-on-surface-variant">Total Analyses</h3>
+<div class="p-2 bg-primary-fixed rounded-lg text-primary">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">analytics</span>
+</div>
+</div>
+<div class="flex items-baseline gap-3">
+<span class="font-display-lg text-display-lg text-on-background">12,458</span>
+<span class="font-caption text-caption text-secondary bg-secondary-fixed/20 px-2 py-0.5 rounded flex items-center">
+<span class="material-symbols-outlined text-[14px] mr-1">trending_up</span> +14%
+                            </span>
+</div>
+<p class="font-caption text-caption text-outline mt-2">vs previous period</p>
+</div>
+<!-- Metric 2 -->
+<div class="bg-surface-container-lowest rounded-xl p-6 shadow-level-1 border-l-4 border-secondary hover:-translate-y-1 transition-transform duration-150">
+<div class="flex justify-between items-start mb-4">
+<h3 class="font-headline-md text-headline-md text-on-surface-variant">System Accuracy</h3>
+<div class="p-2 bg-secondary-fixed rounded-lg text-secondary">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+</div>
+<div class="flex items-baseline gap-3">
+<span class="font-display-lg text-display-lg text-on-background">98.2%</span>
+<span class="font-caption text-caption text-secondary bg-secondary-fixed/20 px-2 py-0.5 rounded flex items-center">
+<span class="material-symbols-outlined text-[14px] mr-1">trending_up</span> +0.5%
+                            </span>
+</div>
+<p class="font-caption text-caption text-outline mt-2">Confidence threshold &gt; 95%</p>
+</div>
+<!-- Metric 3 -->
+<div class="bg-surface-container-lowest rounded-xl p-6 shadow-level-1 border-l-4 border-error hover:-translate-y-1 transition-transform duration-150">
+<div class="flex justify-between items-start mb-4">
+<h3 class="font-headline-md text-headline-md text-on-surface-variant">Critical Alerts</h3>
+<div class="p-2 bg-error-container rounded-lg text-error">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">warning</span>
+</div>
+</div>
+<div class="flex items-baseline gap-3">
+<span class="font-display-lg text-display-lg text-on-background">47</span>
+<span class="font-caption text-caption text-error bg-error-container/50 px-2 py-0.5 rounded flex items-center">
+<span class="material-symbols-outlined text-[14px] mr-1">trending_up</span> +12
+                            </span>
+</div>
+<p class="font-caption text-caption text-outline mt-2">High impact disinformation flagged</p>
+</div>
+</div>
+<!-- Charts Section -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+<!-- Line Chart Container -->
+<div class="lg:col-span-2 bg-surface-container-lowest rounded-xl p-6 shadow-level-1 flex flex-col h-[400px]">
+<div class="flex justify-between items-center mb-6">
+<h3 class="font-headline-lg text-headline-lg text-on-background">Analysis Trends</h3>
+<button class="text-outline hover:text-primary transition-colors">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</div>
+<!-- Pseudo-Chart Area -->
+<div class="flex-1 relative w-full border-b border-l border-outline-variant/50 pt-4 pr-2">
+<!-- Y-axis labels -->
+<div class="absolute -left-8 top-0 h-full flex flex-col justify-between text-outline font-caption text-caption py-4">
+<span>1k</span>
+<span>500</span>
+<span>0</span>
+</div>
+<!-- Grid lines -->
+<div class="absolute inset-0 flex flex-col justify-between pt-4 pb-0 pl-1 w-full pointer-events-none">
+<div class="w-full border-t border-outline-variant/30 border-dashed"></div>
+<div class="w-full border-t border-outline-variant/30 border-dashed"></div>
+<div class="w-full"></div> <!-- Bottom baseline handled by container border -->
+</div>
+<!-- Abstract Line Graph Visualization -->
+<div class="relative w-full h-full flex items-end">
+<div class="w-full h-[80%] chart-gradient-line relative flex items-end overflow-hidden" style="clip-path: polygon(0 100%, 0 60%, 10% 40%, 20% 50%, 30% 30%, 40% 45%, 50% 20%, 60% 35%, 70% 15%, 80% 25%, 90% 5%, 100% 10%, 100% 100%);">
+<!-- SVG Line mimicking path -->
+<svg class="absolute inset-0 w-full h-full" preserveaspectratio="none" viewbox="0 0 100 100">
+<path d="M0 60 L10 40 L20 50 L30 30 L40 45 L50 20 L60 35 L70 15 L80 25 L90 5 L100 10" fill="none" stroke="#004dcd" stroke-linejoin="round" stroke-width="2" vector-effect="non-scaling-stroke"></path>
+</svg>
+</div>
+<!-- Data Points -->
+<div class="absolute w-2 h-2 bg-surface border-2 border-primary rounded-full" style="left: 30%; bottom: 70%; transform: translate(-50%, 50%); box-shadow: 0 0 0 4px rgba(11, 99, 255, 0.2);"></div>
+<div class="absolute w-2 h-2 bg-surface border-2 border-primary rounded-full" style="left: 70%; bottom: 85%; transform: translate(-50%, 50%);"></div>
+<div class="absolute w-2 h-2 bg-surface border-2 border-primary rounded-full" style="left: 90%; bottom: 95%; transform: translate(-50%, 50%);"></div>
+</div>
+<!-- X-axis labels -->
+<div class="absolute -bottom-8 left-0 w-full flex justify-between text-outline font-caption text-caption px-2">
+<span>Mon</span>
+<span>Tue</span>
+<span>Wed</span>
+<span>Thu</span>
+<span>Fri</span>
+<span>Sat</span>
+<span>Sun</span>
+</div>
+</div>
+</div>
+<!-- Pie Chart Container -->
+<div class="lg:col-span-1 bg-surface-container-lowest rounded-xl p-6 shadow-level-1 flex flex-col h-[400px]">
+<h3 class="font-headline-lg text-headline-lg text-on-background mb-6">Verdict Distribution</h3>
+<div class="flex-1 flex flex-col items-center justify-center">
+<!-- Abstract Donut Chart Visualization -->
+<div class="relative w-48 h-48 mb-6">
+<svg class="w-full h-full transform -rotate-90" viewbox="0 0 100 100">
+<circle cx="50" cy="50" fill="none" r="40" stroke="#f2f3ff" stroke-width="16"></circle>
+<!-- Verified Real: 65% -->
+<circle class="transition-all duration-1000 ease-out" cx="50" cy="50" fill="none" r="40" stroke="#006b5c" stroke-dasharray="251.2" stroke-dashoffset="87.92" stroke-width="16"></circle>
+<!-- Flagged Fake: 25% (starts after 65%) -->
+<circle class="transition-all duration-1000 ease-out" cx="50" cy="50" fill="none" r="40" stroke="#ba1a1a" stroke-dasharray="251.2" stroke-dashoffset="188.4" stroke-width="16" style="transform-origin: center; transform: rotate(234deg);"></circle>
+<!-- Inconclusive: 10% (remaining) -->
+<circle class="transition-all duration-1000 ease-out" cx="50" cy="50" fill="none" r="40" stroke="#c2c6d8" stroke-dasharray="251.2" stroke-dashoffset="226.08" stroke-width="16" style="transform-origin: center; transform: rotate(324deg);"></circle>
+</svg>
+<!-- Center Text -->
+<div class="absolute inset-0 flex flex-col items-center justify-center text-center">
+<span class="font-display-md text-display-md text-on-background leading-tight">65%</span>
+<span class="font-caption text-caption text-outline">Verified Real</span>
+</div>
+</div>
+<!-- Legend -->
+<div class="w-full flex flex-col gap-3">
+<div class="flex justify-between items-center text-sm">
+<div class="flex items-center gap-2">
+<div class="w-3 h-3 rounded-full bg-secondary"></div>
+<span class="font-body-md text-body-md text-on-surface-variant">Verified Real</span>
+</div>
+<span class="font-headline-md text-headline-md text-on-background">65%</span>
+</div>
+<div class="flex justify-between items-center text-sm">
+<div class="flex items-center gap-2">
+<div class="w-3 h-3 rounded-full bg-error"></div>
+<span class="font-body-md text-body-md text-on-surface-variant">Flagged Fake</span>
+</div>
+<span class="font-headline-md text-headline-md text-on-background">25%</span>
+</div>
+<div class="flex justify-between items-center text-sm">
+<div class="flex items-center gap-2">
+<div class="w-3 h-3 rounded-full bg-outline-variant"></div>
+<span class="font-body-md text-body-md text-on-surface-variant">Inconclusive</span>
+</div>
+<span class="font-headline-md text-headline-md text-on-background">10%</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Recent Analyses Table -->
+<div class="bg-surface-container-lowest rounded-xl shadow-level-1 overflow-hidden">
+<div class="p-6 border-b border-outline-variant flex justify-between items-center bg-surface-container-lowest">
+<h3 class="font-headline-lg text-headline-lg text-on-background">Recent Analyses</h3>
+<button class="font-body-md text-body-md text-primary font-semibold hover:text-primary-fixed transition-colors">View All Report Logs</button>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-low border-b border-outline-variant">
+<th class="py-4 px-6 font-caption text-caption text-outline uppercase tracking-wider">Date &amp; Time</th>
+<th class="py-4 px-6 font-caption text-caption text-outline uppercase tracking-wider">Source Entity</th>
+<th class="py-4 px-6 font-caption text-caption text-outline uppercase tracking-wider">Verdict Label</th>
+<th class="py-4 px-6 font-caption text-caption text-outline uppercase tracking-wider">Confidence Score</th>
+<th class="py-4 px-6 font-caption text-caption text-outline uppercase tracking-wider text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant/50 font-body-md text-body-md text-on-surface">
+<tr class="hover:bg-surface-container-low/50 transition-colors group">
+<td class="py-4 px-6 whitespace-nowrap">
+<div class="font-semibold text-on-background">Oct 24, 2023</div>
+<div class="text-on-surface-variant text-sm">14:32:05 UTC</div>
+</td>
+<td class="py-4 px-6">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded bg-surface-container-highest flex items-center justify-center text-outline">
+<span class="material-symbols-outlined text-[18px]">article</span>
+</div>
+<span class="font-medium">Global News Network Synd.</span>
+</div>
+</td>
+<td class="py-4 px-6">
+<span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold bg-secondary-fixed/20 text-secondary border border-secondary/20">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary mr-1.5"></span>
+                                            Verified Real
+                                        </span>
+</td>
+<td class="py-4 px-6">
+<div class="flex items-center gap-2">
+<div class="w-16 h-2 bg-surface-container-highest rounded-full overflow-hidden">
+<div class="h-full bg-secondary w-[98%]"></div>
+</div>
+<span class="font-mono text-sm">98.5%</span>
+</div>
+</td>
+<td class="py-4 px-6 text-right">
+<button class="p-2 text-outline hover:text-primary transition-colors rounded hover:bg-surface-container-highest">
+<span class="material-symbols-outlined text-[20px]">visibility</span>
+</button>
+<button class="p-2 text-outline hover:text-primary transition-colors rounded hover:bg-surface-container-highest">
+<span class="material-symbols-outlined text-[20px]">download</span>
+</button>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low/50 transition-colors group">
+<td class="py-4 px-6 whitespace-nowrap">
+<div class="font-semibold text-on-background">Oct 24, 2023</div>
+<div class="text-on-surface-variant text-sm">11:15:22 UTC</div>
+</td>
+<td class="py-4 px-6">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded bg-surface-container-highest flex items-center justify-center text-outline">
+<span class="material-symbols-outlined text-[18px]">smart_display</span>
+</div>
+<span class="font-medium">ViralSocialClip_092</span>
+</div>
+</td>
+<td class="py-4 px-6">
+<span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold bg-error-container/50 text-error border border-error/20">
+<span class="w-1.5 h-1.5 rounded-full bg-error mr-1.5"></span>
+                                            Flagged Fake
+                                        </span>
+</td>
+<td class="py-4 px-6">
+<div class="flex items-center gap-2">
+<div class="w-16 h-2 bg-surface-container-highest rounded-full overflow-hidden">
+<div class="h-full bg-error w-[92%]"></div>
+</div>
+<span class="font-mono text-sm">92.1%</span>
+</div>
+</td>
+<td class="py-4 px-6 text-right">
+<button class="p-2 text-outline hover:text-primary transition-colors rounded hover:bg-surface-container-highest">
+<span class="material-symbols-outlined text-[20px]">visibility</span>
+</button>
+<button class="p-2 text-outline hover:text-primary transition-colors rounded hover:bg-surface-container-highest">
+<span class="material-symbols-outlined text-[20px]">download</span>
+</button>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low/50 transition-colors group">
+<td class="py-4 px-6 whitespace-nowrap">
+<div class="font-semibold text-on-background">Oct 23, 2023</div>
+<div class="text-on-surface-variant text-sm">18:45:10 UTC</div>
+</td>
+<td class="py-4 px-6">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded bg-surface-container-highest flex items-center justify-center text-outline">
+<span class="material-symbols-outlined text-[18px]">forum</span>
+</div>
+<span class="font-medium">Political Discourse Forum Thread #44</span>
+</div>
+</td>
+<td class="py-4 px-6">
+<span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold bg-surface-variant text-on-surface-variant border border-outline-variant">
+<span class="w-1.5 h-1.5 rounded-full bg-outline mr-1.5"></span>
+                                            Review Required
+                                        </span>
+</td>
+<td class="py-4 px-6">
+<div class="flex items-center gap-2">
+<div class="w-16 h-2 bg-surface-container-highest rounded-full overflow-hidden">
+<div class="h-full bg-outline w-[45%]"></div>
+</div>
+<span class="font-mono text-sm">45.0%</span>
+</div>
+</td>
+<td class="py-4 px-6 text-right">
+<button class="p-2 text-outline hover:text-primary transition-colors rounded hover:bg-surface-container-highest">
+<span class="material-symbols-outlined text-[20px]">visibility</span>
+</button>
+<button class="p-2 text-outline hover:text-primary transition-colors rounded hover:bg-surface-container-highest">
+<span class="material-symbols-outlined text-[20px]">download</span>
+</button>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low/50 transition-colors group">
+<td class="py-4 px-6 whitespace-nowrap">
+<div class="font-semibold text-on-background">Oct 23, 2023</div>
+<div class="text-on-surface-variant text-sm">09:12:00 UTC</div>
+</td>
+<td class="py-4 px-6">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded bg-surface-container-highest flex items-center justify-center text-outline">
+<span class="material-symbols-outlined text-[18px]">image</span>
+</div>
+<span class="font-medium">Reuters Image DB Sync</span>
+</div>
+</td>
+<td class="py-4 px-6">
+<span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold bg-secondary-fixed/20 text-secondary border border-secondary/20">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary mr-1.5"></span>
+                                            Verified Real
+                                        </span>
+</td>
+<td class="py-4 px-6">
+<div class="flex items-center gap-2">
+<div class="w-16 h-2 bg-surface-container-highest rounded-full overflow-hidden">
+<div class="h-full bg-secondary w-[99%]"></div>
+</div>
+<span class="font-mono text-sm">99.9%</span>
+</div>
+</td>
+<td class="py-4 px-6 text-right">
+<button class="p-2 text-outline hover:text-primary transition-colors rounded hover:bg-surface-container-highest">
+<span class="material-symbols-outlined text-[20px]">visibility</span>
+</button>
+<button class="p-2 text-outline hover:text-primary transition-colors rounded hover:bg-surface-container-highest">
+<span class="material-symbols-outlined text-[20px]">download</span>
+</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</main>
+</div>
+</body></html>
